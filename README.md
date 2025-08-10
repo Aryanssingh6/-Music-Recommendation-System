@@ -256,3 +256,7 @@ fixed edge cases
 - Loads dataset
 - Applies preprocessing
 - Generates recommendations
+## Tech Stack
+- Python
+- Pandas
+- Scikit-learn
