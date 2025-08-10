@@ -250,3 +250,9 @@ If you encounter issues:
 - [ ] Create a mobile application
 - [ ] Integrate with music streaming APIs
 - [ ] Add recommendation explanation features
+Improved recommendation system
+fixed edge cases
+## How it works
+- Loads dataset
+- Applies preprocessing
+- Generates recommendations
