@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import numpy as np
 import logging
@@ -6,9 +7,13 @@ logger = logging.getLogger(__name__)
 
 def load_data(filepath="dataset.csv"):
     try:
+        # Ensure filepath is absolute based on the root directory
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        full_filepath = os.path.join(base_dir, filepath) if not os.path.isabs(filepath) else filepath
+        
         # Read CSV with proper type handling
-        logger.info(f"Loading dataset from {filepath}")
-        df = pd.read_csv(filepath, low_memory=False)
+        logger.info(f"Loading dataset from {full_filepath}")
+        df = pd.read_csv(full_filepath, low_memory=False)
         
         # Drop the unnamed index column if it exists
         if 'Unnamed: 0' in df.columns:
